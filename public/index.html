@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabah - the morning report that writes itself | Moamen Altanahy</title>
+<meta name="description" content="Every morning: sales, expenses, net and the day's discrepancies, computed from the trading rows and delivered. With a real archive of delivered reports.">
+<meta property="og:title" content="Sabah - the morning report that writes itself">
+<meta property="og:description" content="Sales, expenses, net and the day's discrepancies, every morning, in Arabic and English.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">Sabah <span class="sub">صباح</span></a>
+    <nav class="nav">
+      <a href="#archive" data-t="nav_archive">Archive</a>
+      <a href="#month" data-t="nav_month">The month</a>
+      <a href="/case-study" data-t="nav_case">Case study</a>
+      <a href="/docs" target="_blank" rel="noopener">API</a>
+      <button id="lang" class="lang" type="button">العربية</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kick" data-t="kick">Daily report automation</p>
+    <h1 data-t="h1">Every morning at seven: what came in yesterday, what went out, and what does not add up.</h1>
+    <p class="lede" data-t="lede">A month of trading is in the database — 1,109 invoices over 29 trading days across two branches and three channels — with four problems planted on purpose: an expense with no receipt, the same expense entered twice, a zero-value invoice, and a bank deposit 420 EGP short of the till. The reports below are the real output, generated from those rows.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="archive" class="panel">
+    <div class="panel-head">
+      <h2 data-t="arch_h">The reports</h2>
+      <p class="muted" data-t="arch_p">Seven mornings already delivered. Click a date to read the report as it went out, in Arabic or English.</p>
+    </div>
+    <div class="inbox-grid">
+      <ul class="mail-list" id="digest-list"></ul>
+      <div class="result" id="digest-body">
+        <p class="muted empty" data-t="empty">Pick a date on the left.</p>
+      </div>
+    </div>
+    <div class="run-row">
+      <label for="day" data-t="run_l">Generate a report for</label>
+      <input id="day" type="date" value="2026-12-28">
+      <button class="btn" id="run" type="button" data-t="run_b">Generate it now</button>
+      <span class="muted" id="run-note"></span>
+    </div>
+  </section>
+
+  <section id="month" class="panel">
+    <div class="panel-head">
+      <h2 data-t="month_h">The month behind the reports</h2>
+      <p class="muted" data-t="month_p">Every figure the reports print comes from these rows.</p>
+    </div>
+    <div class="table-scroll"><table id="month-table"></table></div>
+  </section>
+
+  <section class="panel honest">
+    <h2 data-t="honest_h">What is real here, and what is not</h2>
+    <ul>
+      <li data-t="honest_1">The trading data is generated, not a client's books: a fixed seed, two branches, three channels, four planted problems. The generator is in app/data.py and the numbers are reproducible.</li>
+      <li data-t="honest_2">The reports are real output: computed from those rows, stored with their delivery state, and readable in the archive.</li>
+      <li data-t="honest_3">The schedule is a real cron entry in vercel.json, 05:00 UTC every day (07:00 in Cairo).</li>
+      <li data-t="honest_4">Telegram delivery needs a bot token and a chat id. Without them the report is stored and delivered to this archive, and the delivery state says "archive" — it never says Telegram when it was not.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span data-t="foot_built">Built by</span> Moamen Altanahy · <a href="https://github.com/moamen-altanahy/sabah-daily-report">GitHub</a> · <a href="/docs">API</a> · <a href="/case-study">Case study</a></p>
+  </div>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
