@@ -40,10 +40,19 @@ def test_a_report_can_be_generated_over_http(client):
 
 
 def test_the_cron_endpoint_answers_and_is_idempotent(client):
+    # The cron writes the report for the day it runs, so the stored count grows
+    # with the calendar. The test states the rule instead of a number that goes
+    # stale overnight: the second run of the same day replaces the row, not adds one.
+    before = client.get("/api/digests").json()["count"]
     first = client.get("/api/cron/daily").json()
+    after_first = client.get("/api/digests").json()["count"]
     second = client.get("/api/cron/daily").json()
+    after_second = client.get("/api/digests").json()["count"]
+
     assert first["generated"] == second["generated"]
-    assert client.get("/api/digests").json()["count"] == 7
+    assert after_first - before in (0, 1)
+    assert after_second == after_first
+    assert client.get("/api/digests/" + first["generated"]).status_code == 200
 
 
 def test_month_endpoint_ties_out(client):
