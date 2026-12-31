@@ -17,7 +17,8 @@
       foot_built: "Built by",
       s_sales: "sales in the month", s_exp: "expenses", s_net: "net", s_reports: "reports delivered",
       col_date: "Date", col_sales: "Sales", col_exp: "Expenses", col_net: "Net", col_orders: "Invoices", col_disc: "Issues", col_del: "Delivered",
-      ar: "العربية", en: "English", run_done: "Generated and stored.", run_fail: "Could not generate"
+      ar: "العربية", en: "English", run_done: "Generated and stored.", run_fail: "Could not generate",
+      m_del: "delivered", m_gen: "generated", m_to: "to", d_archive: "archive", d_telegram: "Telegram"
     },
     ar: {
       nav_archive: "الأرشيف", nav_month: "الشهر", nav_case: "دراسة الحالة",
@@ -36,10 +37,12 @@
       foot_built: "من عمل",
       s_sales: "مبيعات الشهر", s_exp: "المصروفات", s_net: "الصافي", s_reports: "تقرير متسلّم",
       col_date: "التاريخ", col_sales: "المبيعات", col_exp: "المصروفات", col_net: "الصافي", col_orders: "فواتير", col_disc: "ملاحظات", col_del: "التسليم",
-      ar: "العربية", en: "English", run_done: "اتولّد واتخزن.", run_fail: "مقدرتش أولّد"
+      ar: "العربية", en: "English", run_done: "اتولّد واتخزن.", run_fail: "مقدرتش أولّد",
+      m_del: "التسليم", m_gen: "اتولّد", m_to: "إلى", d_archive: "الأرشيف", d_telegram: "تليجرام"
     }
   };
   var lang = "en";
+  var openDay = null;
   try { var s = localStorage.getItem("sabah_lang"); if (s === "ar" || s === "en") lang = s; } catch (e) {}
   var q = new URLSearchParams(location.search).get("lang"); if (q === "ar" || q === "en") lang = q;
   function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
@@ -78,6 +81,7 @@
   }
 
   function show(day) {
+    openDay = day;
     api("/api/digests/" + day).then(function (g) {
       var box = document.getElementById("digest-body");
       box.innerHTML = "";
@@ -91,7 +95,8 @@
       var pre = el("pre", "digest");
       pre.textContent = (lang === "ar" ? g.body_ar : g.body_en);
       box.appendChild(pre);
-      var meta = el("p", "muted tiny", "delivered: " + g.delivery_state + " · " + (g.delivered_to || "") + " · generated " + g.generated_at);
+      var state = t("d_" + g.delivery_state) === "d_" + g.delivery_state ? g.delivery_state : t("d_" + g.delivery_state);
+      var meta = el("p", "muted tiny", t("m_del") + ": " + state + (g.delivered_to ? " · " + t("m_to") + " " + g.delivered_to : "") + " · " + t("m_gen") + " " + g.generated_at);
       box.appendChild(meta);
     });
   }
@@ -128,7 +133,8 @@
       renderStats(r[0], r[1].count);
       renderList(r[1]);
       renderMonth(r[0]);
-      if (r[1].digests.length) show(r[1].digests[0].report_date);
+      var keep = openDay || (r[1].digests.length ? r[1].digests[0].report_date : null);
+      if (keep) show(keep);
     });
   }
 

@@ -39,6 +39,7 @@ def compute(day: str) -> dict:
             problems.append({
                 "kind": "expense_without_receipt",
                 "detail": "%s from %s, %s EGP, no receipt attached" % (row["category"], row["vendor"], fmt(row["amount_cents"])),
+                "detail_ar": "%s من %s، %s ج.م، بدون إيصال" % (row["category"], row["vendor"], fmt(row["amount_cents"])),
                 "amount_cents": row["amount_cents"],
             })
     duplicates = {}
@@ -50,6 +51,7 @@ def compute(day: str) -> dict:
             problems.append({
                 "kind": "duplicate_expense",
                 "detail": "%s entered %d times (%s EGP each, receipt %s)" % (rows[0]["vendor"], len(rows), fmt(rows[0]["amount_cents"]), receipt),
+                "detail_ar": "%s مسجّل %d مرات (%s ج.م للمرة، إيصال %s)" % (rows[0]["vendor"], len(rows), fmt(rows[0]["amount_cents"]), receipt),
                 "amount_cents": rows[0]["amount_cents"] * (len(rows) - 1),
             })
     for row in sales:
@@ -57,6 +59,7 @@ def compute(day: str) -> dict:
             problems.append({
                 "kind": "zero_value_invoice",
                 "detail": "invoice %s went through the till at %s EGP" % (row["invoice_no"], fmt(row["net_cents"])),
+                "detail_ar": "فاتورة %s عدّت على الكاشير بـ %s ج.م" % (row["invoice_no"], fmt(row["net_cents"])),
                 "amount_cents": 0,
             })
     if sales and deposited != total_sales:
@@ -64,10 +67,12 @@ def compute(day: str) -> dict:
         problems.append({
             "kind": "deposit_short",
             "detail": "the bank deposit is %s EGP and the till says %s EGP, a gap of %s" % (fmt(deposited), fmt(total_sales), fmt(gap)),
+            "detail_ar": "الإيداع البنكي %s ج.م والخزنة %s ج.م، فرق %s ج.م" % (fmt(deposited), fmt(total_sales), fmt(gap)),
             "amount_cents": gap,
         })
     if not sales:
-        problems.append({"kind": "no_sales", "detail": "no sales recorded at all for this day", "amount_cents": 0})
+        problems.append({"kind": "no_sales", "detail": "no sales recorded at all for this day",
+                         "detail_ar": "مفيش مبيعات مسجّلة خالص في اليوم ده", "amount_cents": 0})
 
     return {
         "date": day,
@@ -113,7 +118,7 @@ def render(d: dict, lang: str) -> str:
         lines.append("")
         lines.append("يحتاج مراجعة (%d):" % len(d["problems"]) if lang == "ar" else "Needs a look (%d):" % len(d["problems"]))
         for p in d["problems"]:
-            lines.append("  - " + p["detail"])
+            lines.append("  - " + (p.get("detail_ar") or p["detail"] if lang == "ar" else p["detail"]))
     else:
         lines.append("")
         lines.append("مفيش فروق النهاردة." if lang == "ar" else "Nothing out of place today.")
