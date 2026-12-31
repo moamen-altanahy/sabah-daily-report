@@ -86,3 +86,18 @@ def test_seed_is_idempotent(seeded):
     from app import service as s
     assert s.seed_demo()["seeded"] is False
     assert len(s.digests(50)) == 7
+
+
+def test_the_arabic_report_never_carries_an_english_problem_line(seeded):
+    import re
+    for day in ("2026-12-25", "2026-12-27", "2026-12-28"):
+        data = digest.compute(day)
+        arabic = digest.render(data, "ar")
+        for p in data["problems"]:
+            assert p.get("detail_ar"), p["kind"]
+            assert p["detail"] not in arabic, p["kind"]
+        for line in arabic.splitlines():
+            if line.strip().startswith("- "):
+                # a line made only of data (a vendor name, a receipt) is fine; a line with no
+                # Arabic at all is the English detail leaking through again
+                assert re.search(r"[\u0600-\u06FF]", line), line
