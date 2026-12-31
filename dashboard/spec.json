@@ -1,0 +1,120 @@
+{
+  "slug": "sabah-daily-report",
+  "title": {
+    "en": "Sabah: the month of trading behind the morning reports",
+    "ar": "صباح: شهر التجارة اللي ورا تقارير الصبح"
+  },
+  "sub": {
+    "en": "1,109 invoices over 29 trading days, from the same rows the daily report is written from.",
+    "ar": "1,109 فاتورة على 29 يوم شغل، من نفس الصفوف اللي بيتكتب منها تقرير الصبح."
+  },
+  "fact": "fact_sales.csv",
+  "measure": "net_cents",
+  "scale": 0.01,
+  "measure_label": {
+    "en": "net sales, EGP",
+    "ar": "صافي المبيعات، ج.م"
+  },
+  "date_key": "date_key",
+  "series_by": "date",
+  "series_label": {
+    "en": "net sales by day",
+    "ar": "صافي المبيعات باليوم"
+  },
+  "bars": {
+    "dim": "channel",
+    "value": "net_cents",
+    "top": 8
+  },
+  "bars_label": {
+    "en": "net sales by channel",
+    "ar": "صافي المبيعات بالقناة"
+  },
+  "slices": {
+    "col": "branch",
+    "value": "net_cents"
+  },
+  "slices_label": {
+    "en": "by branch",
+    "ar": "حسب الفرع"
+  },
+  "kpis": [
+    {
+      "kind": "count",
+      "of": "sale_id",
+      "label": {
+        "en": "invoices",
+        "ar": "فاتورة"
+      }
+    },
+    {
+      "kind": "sum",
+      "col": "net_cents",
+      "label": {
+        "en": "net sales, EGP",
+        "ar": "صافي المبيعات، ج.م"
+      }
+    },
+    {
+      "kind": "mean",
+      "col": "net_cents",
+      "label": {
+        "en": "average invoice, EGP",
+        "ar": "متوسط الفاتورة، ج.م"
+      }
+    },
+    {
+      "kind": "count",
+      "of": "branch",
+      "label": {
+        "en": "branches",
+        "ar": "فرع"
+      }
+    },
+    {
+      "kind": "count",
+      "of": "channel",
+      "label": {
+        "en": "channels",
+        "ar": "قناة"
+      }
+    }
+  ],
+  "table": {
+    "cols": [
+      "date_key",
+      "branch",
+      "channel",
+      "invoice_no",
+      "net_cents"
+    ],
+    "sort": "net_cents",
+    "n": 8
+  },
+  "labels": {
+    "date_key": {
+      "en": "day",
+      "ar": "اليوم"
+    },
+    "branch": {
+      "en": "branch",
+      "ar": "الفرع"
+    },
+    "channel": {
+      "en": "channel",
+      "ar": "القناة"
+    },
+    "invoice_no": {
+      "en": "invoice",
+      "ar": "الفاتورة"
+    },
+    "net_cents": {
+      "en": "net, EGP",
+      "ar": "الصافي، ج.م"
+    }
+  },
+  "foot": {
+    "en": "",
+    "ar": ""
+  }
+}
