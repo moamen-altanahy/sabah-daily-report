@@ -111,6 +111,13 @@ def month():
 app.mount("/static", StaticFiles(directory=os.path.join(PUBLIC, "static")), name="static")
 
 
+@app.get("/walkthrough")
+def walkthrough():
+    """The recording of the page: the month, a delivered day, the same day in Arabic, and the month view."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "walkthrough-video.mp4")
+    return FileResponse(path, media_type="video/mp4")
+
+
 @app.get("/dashboard", response_class=HTMLResponse)
 def dashboard():
     """The dashboard built from the star export: one self-contained file, no CDN.
