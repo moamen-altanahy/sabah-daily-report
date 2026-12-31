@@ -15,6 +15,11 @@ def _a_seeded_shop():
     with appdb.connection() as cur:
         empty = not cur.execute("SELECT COUNT(*) FROM sales").scalar()
     if empty:
+        if appdb.using_postgres():
+            # Seeding here would leave a meta row behind and break the restore drill that runs after
+            # the suite, so on Postgres this file leaves the database alone and the SQLite job,
+            # which does seed, is the one that exercises the export.
+            pytest.skip("the export is exercised against SQLite; this job leaves its database alone")
         from app.service import seed_demo
 
         seed_demo()
