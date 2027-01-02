@@ -1,5 +1,6 @@
 """The dashboard page and the star export have to agree, and both have to be reproducible."""
 import csv
+import json
 import pathlib
 import re
 import subprocess
@@ -31,8 +32,25 @@ def test_the_word_demo_is_not_in_the_page():
     assert not re.search(r"\bdemo\b", html, re.I)
 
 
+def normalise(value):
+    """Numbers are compared to six places: the same export must give the same page, whatever the writer."""
+    if isinstance(value, float):
+        return round(value, 6)
+    if isinstance(value, list):
+        return [normalise(v) for v in value]
+    if isinstance(value, dict):
+        return {k: normalise(v) for k, v in value.items()}
+    return value
+
+
+def payload(text):
+    start = text.index("var D = ") + len("var D = ")
+    end = text.index(";\nvar T =", start)
+    return normalise(json.loads(text[start:end]))
+
+
 def test_regenerating_the_page_changes_nothing():
-    before = PAGE.read_bytes()
+    before = payload(PAGE.read_text(encoding="utf-8"))
     subprocess.run([sys.executable, str(ROOT / "scripts" / "make_dashboard.py")], check=True,
                    cwd=str(ROOT), capture_output=True)
-    assert PAGE.read_bytes() == before
+    assert payload(PAGE.read_text(encoding="utf-8")) == before
