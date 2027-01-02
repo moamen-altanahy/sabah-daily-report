@@ -116,5 +116,10 @@
   "foot": {
     "en": "",
     "ar": ""
+  },
+  "translations": {
+    "counter": "كاشير",
+    "online": "أونلاين",
+    "whatsapp": "واتساب"
   }
 }
